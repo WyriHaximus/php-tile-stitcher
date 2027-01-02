@@ -30,7 +30,7 @@ final readonly class Map
         Dimensions $tileSize,
         Tile|TileLocatorInterface $tileOrLocator,
         Tile ...$tiles,
-    ): Map {
+    ): self {
         /** @var array<Tile> $tiles */
         $tiles = [...self::resolveTiles($tileOrLocator, ...$tiles)];
 
@@ -50,7 +50,7 @@ final readonly class Map
         $highestX = max($x);
         $highestY = max($y);
 
-        return new Map(
+        return new self(
             new Dimensions(
                 ($highestX - $lowestX + self::OFFSET) * $tileSize->width,
                 ($highestY - $lowestY + self::OFFSET) * $tileSize->height,
